@@ -1,1 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1210">
+<title>BABKI — Support</title>
 
+<style>
+:root {
+    color-scheme: dark;
+    --accent:#54deb3;
+    --background:#0a1210;
+    --surface:#15221e;
+    --border:#294239;
+    --muted:#9aafa6;
+}
+
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    min-height:100dvh;
+    background:
+        radial-gradient(ellipse at 50% 0%,#193c30,transparent 55%),
+        var(--background);
+    color:#f4f8f6;
+    font-family:-apple-system,BlinkMacSystemFont,
+        "Segoe UI",sans-serif;
+}
+
+main {
+    width:min(100%,620px);
+    margin:auto;
+    padding:48px 22px 24px;
+}
+
+header {
+    text-align:center;
+    margin-bottom:36px;
+}
+
+.logo {
+    font-size:48px;
+    font-weight:900;
+    letter-spacing:-3px;
+    color:var(--accent);
+}
+
+.subtitle {
+    color:var(--muted);
+    letter-spacing:3px;
+    font-size:11px;
+    margin-top:6px;
+}
+
+h1 {
+    font-size:27px;
+    letter-spacing:-.7px;
+    margin:18px 0 8px;
+}
+
+p {
+    color:var(--muted);
+    line-height:1.6;
+}
+
+button,input,textarea,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+    color:inherit;
+    -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible, input:focus-visible,
+textarea:focus-visible {
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+}
+
+.languages {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-top:25px;
+}
+
+.language {
+    min-height:62px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:14px;
+    text-align:left;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+.language:hover,.menu-card:hover {
+    border-color:var(--accent);
+    background:#1b3028;
+}
+
+.menu-card {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    width:100%;
+    min-height:100px;
+    background:linear-gradient(135deg,#1b2d26,#111c18);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:18px;
+    margin:14px 0;
+    text-align:left;
+    transition:background .2s,border-color .2s;
+}
+
+.menu-card strong {
+    flex:1;
+    font-size:17px;
+}
+
+.symbol {
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:#25483a;
+    color:var(--accent);
+}
+
+.symbol svg {
+    width:25px;
+    height:25px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.arrow {
+    color:var(--accent);
+    font-size:24px;
+}
+
+.back {
+    border:0;
+    background:none;
+    padding:12px 0;
+    color:var(--accent);
+}
+
+label {
+    display:block;
+    margin:20px 0 8px;
+    font-weight:600;
+}
+
+input,textarea,select {
+    width:100%;
+    background:var(--surface);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:15px;
+}
+
+textarea {
+    min-height:180px;
+    resize:vertical;
+}
+
+.primary {
+    width:100%;
+    background:var(--accent);
+    color:#09231a;
+    border:0;
+    border-radius:15px;
+    min-height:54px;
+    font-weight:800;
+    margin-top:22px;
+}
+
+.primary:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+details {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:15px;
+    margin:12px 0;
+    padding:17px;
+}
+
+summary {
+    cursor:pointer;
+    font-weight:600;
+    line-height:1.5;
+}
+
+details p {
+    margin-bottom:0;
+    font-size:14px;
+}
+
+footer {
+    margin-top:45px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.notice {
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    font-size:13px;
+}
+
+#screen {
+    animation:appear .25s ease-out;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(7px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {animation:none!important;transition:none!important}
+}
+
+@media(max-width:380px) {
+    main {padding:30px 15px}
+    .menu-card {padding:14px;gap:12px}
+}
+</style>
+</head>
+
+<body>
+<main>
+<header>
+    <div class="logo">BABKI</div>
+    <div class="subtitle">SUPPORT CENTER</div>
+</header>
+
+<section id="screen"></section>
+
+<footer>BABKI &copy; 2026 · 94DEV</footer>
+</main>
+
+<script>
+const LANGUAGES = [["en", "English", "Support Center", "How can we help?", "Report a problem", "Suggest an improvement", "Frequently asked questions", "Back", "Subject", "Description", "Open email", "Change language"], ["ru", "Русский", "Центр поддержки", "Чем мы можем помочь?", "Сообщить о проблеме", "Предложить улучшение", "Часто задаваемые вопросы", "Назад", "Тема", "Описание", "Открыть почту", "Изменить язык"], ["ko", "한국어", "고객 지원", "무엇을 도와드릴까요?", "문제 신고", "개선 제안", "자주 묻는 질문", "뒤로", "제목", "내용", "이메일 열기", "언어 변경"], ["vi", "Tiếng Việt", "Trung tâm hỗ trợ", "Chúng tôi có thể giúp gì?", "Báo cáo sự cố", "Đề xuất cải tiến", "Câu hỏi thường gặp", "Quay lại", "Tiêu đề", "Mô tả", "Mở email", "Đổi ngôn ngữ"], ["id", "Bahasa Indonesia", "Pusat bantuan", "Apa yang bisa kami bantu?", "Laporkan masalah", "Usulkan perbaikan", "Pertanyaan umum", "Kembali", "Judul", "Deskripsi", "Buka email", "Ganti bahasa"], ["si", "සිංහල", "සහාය මධ්‍යස්ථානය", "අපට උදව් කළ හැක්කේ කෙසේද?", "ගැටලුවක් වාර්තා කරන්න", "යෝජනාවක් ඉදිරිපත් කරන්න", "නිතර අසන ප්‍රශ්න", "ආපසු", "මාතෘකාව", "විස්තරය", "ඊමේල් විවෘත කරන්න", "භාෂාව වෙනස් කරන්න"], ["ta", "தமிழ்", "ஆதரவு மையம்", "நாங்கள் எப்படி உதவலாம்?", "சிக்கலைப் புகாரளிக்கவும்", "மேம்பாட்டைப் பரிந்துரைக்கவும்", "அடிக்கடி கேட்கப்படும் கேள்விகள்", "பின்செல்", "தலைப்பு", "விளக்கம்", "மின்னஞ்சலைத் திற", "மொழியை மாற்று"], ["uz", "Oʻzbekcha", "Yordam markazi", "Qanday yordam bera olamiz?", "Muammo haqida xabar berish", "Taklif yuborish", "Koʻp beriladigan savollar", "Orqaga", "Mavzu", "Tavsif", "Emailni ochish", "Tilni oʻzgartirish"], ["km", "ភាសាខ្មែរ", "មជ្ឈមណ្ឌលជំនួយ", "តើយើងអាចជួយអ្វីបាន?", "រាយការណ៍បញ្ហា", "ស្នើការកែលម្អ", "សំណួរដែលសួរញឹកញាប់", "ត្រឡប់ក្រោយ", "ចំណងជើង", "ការពិពណ៌នា", "បើកអ៊ីមែល", "ប្តូរភាសា"], ["th", "ภาษาไทย", "ศูนย์ช่วยเหลือ", "เราช่วยอะไรคุณได้บ้าง?", "รายงานปัญหา", "เสนอการปรับปรุง", "คำถามที่พบบ่อย", "ย้อนกลับ", "หัวข้อ", "รายละเอียด", "เปิดอีเมล", "เปลี่ยนภาษา"], ["fil", "Filipino", "Sentro ng suporta", "Paano kami makakatulong?", "Mag-ulat ng problema", "Magmungkahi ng pagpapabuti", "Mga madalas itanong", "Bumalik", "Paksa", "Paglalarawan", "Buksan ang email", "Palitan ang wika"]];
+
+// Set a dedicated support email before enabling delivery.
+const SUPPORT_EMAIL = "";
+
+const FAQ = {
+ru:[
+["Как отметить рабочий день?",
+"Откройте календарь и дважды нажмите на нужную дату."],
+["Как добавить переработку?",
+"Выберите рабочий день в календаре и укажите часы переработки."],
+["Как настроить зарплату?",
+"Откройте настройки оплаты и выберите подходящий способ расчёта."],
+["Как рассчитывается бюджет до зарплаты?",
+"Доступные деньги распределяются на оставшиеся дни до зарплаты."],
+["Как добавить расход?",
+"Откройте раздел расходов и добавьте название и сумму."],
+["Как создать цель накоплений?",
+"Откройте раздел накоплений и укажите название и целевую сумму."],
+["Как изменить валюту?",
+"Выберите нужную валюту в настройках приложения."],
+["Как изменить тему?",
+"Откройте раздел тем в настройках и выберите оформление."],
+["Как добавить виджет?",
+"На iPhone удерживайте свободную область домашнего экрана и добавьте виджет BABKI."],
+["Как сохранить резервную копию?",
+"Используйте функцию экспорта резервной копии в настройках. Храните файл в безопасном месте."]
+],
+en:[
+["How do I mark a working day?",
+"Open the calendar and double-tap the required date."],
+["How do I add overtime?",
+"Select a working day and enter your overtime hours."],
+["How do I configure my salary?",
+"Open payment settings and select your payment method."],
+["How is my payday budget calculated?",
+"Available money is distributed across the remaining days until payday."],
+["How do I add an expense?",
+"Open Expenses and enter the name and amount."],
+["How do I create a savings goal?",
+"Open Savings and enter a name and target amount."],
+["How do I change currency?",
+"Select your preferred currency in Settings."],
+["How do I change the theme?",
+"Open Themes in Settings and choose your preferred appearance."],
+["How do I add a widget?",
+"On iPhone, touch and hold the Home Screen and add a BABKI widget."],
+["How do I back up my data?",
+"Use the backup export feature in Settings and keep the file somewhere safe."]
+],
+ko:[
+["근무일은 어떻게 표시하나요?",
+"달력에서 원하는 날짜를 두 번 누르세요."],
+["초과 근무는 어떻게 추가하나요?",
+"근무일을 선택하고 초과 근무 시간을 입력하세요."],
+["급여는 어떻게 설정하나요?",
+"급여 설정에서 계산 방식을 선택하세요."],
+["급여일까지의 예산은 어떻게 계산하나요?",
+"사용 가능한 금액을 급여일까지 남은 일수에 맞춰 배분합니다."],
+["지출은 어떻게 추가하나요?",
+"지출 메뉴에서 이름과 금액을 입력하세요."],
+["저축 목표는 어떻게 만드나요?",
+"저축 메뉴에서 이름과 목표 금액을 입력하세요."],
+["통화는 어떻게 변경하나요?",
+"설정에서 원하는 통화를 선택하세요."],
+["테마는 어떻게 변경하나요?",
+"설정의 테마 메뉴에서 원하는 디자인을 선택하세요."],
+["위젯은 어떻게 추가하나요?",
+"아이폰 홈 화면을 길게 누르고 BABKI 위젯을 추가하세요."],
+["데이터는 어떻게 백업하나요?",
+"설정에서 백업 파일을 내보내고 안전한 곳에 보관하세요."]
+]
+};
+
+const ICONS = [
+'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 9l4 3M21 9l-4 3M3 15h4M17 15h4M4 21l4-4M20 21l-4-4M12 8v12"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 15a7 7 0 1 1 8 0l-1 3H9z"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>'
+];
+
+const screen = document.getElementById("screen");
+let lang = LANGUAGES[0];
+
+function render(content) {
+    screen.innerHTML = content;
+    screen.style.animation = "none";
+    void screen.offsetWidth;
+    screen.style.animation = "";
+    window.scrollTo(0,0);
+}
+
+function chooseLanguage() {
+    render(`
+        <h1>Choose your language</h1>
+        <div class="languages">
+        ${LANGUAGES.map(l=>`
+            <button class="language"
+                onclick="setLanguage('${l[0]}')">
+                ${l[1]}
+            </button>
+        `).join("")}
+        </div>
+    `);
+}
+
+function setLanguage(code) {
+    lang = LANGUAGES.find(l=>l[0]===code)||LANGUAGES[0];
+    document.documentElement.lang=lang[0];
+    try {localStorage.setItem("babkiLanguage",code)} catch(e){}
+    menu();
+}
+
+function menu() {
+    render(`
+        <button class="back" onclick="chooseLanguage()">
+            ◎ ${lang[1]} · ${lang[11]}
+        </button>
+        <h1>${lang[2]}</h1>
+        <p>${lang[3]}</p>
+
+        ${[lang[4],lang[5],lang[6]].map((name,i)=>`
+            <button class="menu-card"
+                onclick="${i===2?'showFAQ()':`showForm(${i})`}">
+                <span class="symbol">${ICONS[i]}</span>
+                <strong>${name}</strong>
+                <span class="arrow">›</span>
+            </button>
+        `).join("")}
+    `);
+}
+
+function backButton() {
+    return `<button class="back" onclick="menu()">
+        ← ${lang[7]}
+    </button>`;
+}
+
+function showFAQ() {
+    const questions=FAQ[lang[0]]||FAQ.en;
+    render(`
+        ${backButton()}
+        <h1>${lang[6]}</h1>
+        ${FAQ[lang[0]]?"":'<p class="notice">FAQ is currently available in English for this language.</p>'}
+        ${questions.map(([q,a])=>`
+            <details>
+                <summary>${q}</summary>
+                <p>${a}</p>
+            </details>
+        `).join("")}
+    `);
+}
+
+function showForm(type) {
+    const title=type===0?lang[4]:lang[5];
+
+    const notices={
+        ru:"Не указывайте пароли, банковские данные или другую конфиденциальную информацию.",
+        ko:"비밀번호, 은행 정보 또는 민감한 개인정보를 입력하지 마세요.",
+        en:"Do not include passwords, banking details or sensitive personal information."
+    };
+
+    render(`
+        ${backButton()}
+        <h1>${title}</h1>
+        <form id="supportForm">
+            <label for="subject">${lang[8]}</label>
+            <input id="subject" required maxlength="120">
+
+            ${type===0?`
+                <label for="platform">Platform</label>
+                <select id="platform">
+                    <option>iOS</option>
+                    <option>Android</option>
+                </select>
+                <label for="version">BABKI version</label>
+                <input id="version" placeholder="1.0" maxlength="30">
+            `:""}
+
+            <label for="description">${lang[9]}</label>
+            <textarea id="description"
+                required maxlength="5000"></textarea>
+
+            <p class="notice">${notices[lang[0]]||notices.en}</p>
+
+            <button class="primary" type="submit"
+                ${SUPPORT_EMAIL?"":"disabled"}>
+                ${lang[10]}
+            </button>
+
+            ${SUPPORT_EMAIL?"":`
+                <p class="notice">${
+                    lang[0]==="ru"
+                    ?"Отправка сообщений пока не подключена."
+                    :lang[0]==="ko"
+                    ?"이메일 지원을 준비 중입니다."
+                    :"Email support is not configured yet."
+                }</p>
+            `}
+        </form>
+    `);
+
+    document.getElementById("supportForm")
+        .addEventListener("submit",event=>{
+            event.preventDefault();
+            if(!SUPPORT_EMAIL)return;
+
+            const subject=document.getElementById("subject").value;
+            const description=document.getElementById("description").value;
+            const platform=document.getElementById("platform")?.value||"";
+            const version=document.getElementById("version")?.value||"";
+
+            const body=[
+                description,
+                "",
+                "Platform: "+platform,
+                "Version: "+version,
+                "Language: "+lang[0]
+            ].join("\n");
+
+            window.location.href=
+                "mailto:"+SUPPORT_EMAIL+
+                "?subject="+encodeURIComponent("BABKI — "+title+": "+subject)+
+                "&body="+encodeURIComponent(body);
+        });
+}
+
+let saved="";
+try {saved=localStorage.getItem("babkiLanguage")} catch(e){}
+
+if(saved && LANGUAGES.some(l=>l[0]===saved)){
+    setLanguage(saved);
+}else{
+    chooseLanguage();
+}
+</script>
+</body>
+</html>
