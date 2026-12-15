@@ -262,7 +262,7 @@ footer {
 const LANGUAGES = [["en", "English", "Support Center", "How can we help?", "Report a problem", "Suggest an improvement", "Frequently asked questions", "Back", "Subject", "Description", "Open email", "Change language"], ["ru", "Русский", "Центр поддержки", "Чем мы можем помочь?", "Сообщить о проблеме", "Предложить улучшение", "Часто задаваемые вопросы", "Назад", "Тема", "Описание", "Открыть почту", "Изменить язык"], ["ko", "한국어", "고객 지원", "무엇을 도와드릴까요?", "문제 신고", "개선 제안", "자주 묻는 질문", "뒤로", "제목", "내용", "이메일 열기", "언어 변경"], ["vi", "Tiếng Việt", "Trung tâm hỗ trợ", "Chúng tôi có thể giúp gì?", "Báo cáo sự cố", "Đề xuất cải tiến", "Câu hỏi thường gặp", "Quay lại", "Tiêu đề", "Mô tả", "Mở email", "Đổi ngôn ngữ"], ["id", "Bahasa Indonesia", "Pusat bantuan", "Apa yang bisa kami bantu?", "Laporkan masalah", "Usulkan perbaikan", "Pertanyaan umum", "Kembali", "Judul", "Deskripsi", "Buka email", "Ganti bahasa"], ["si", "සිංහල", "සහාය මධ්‍යස්ථානය", "අපට උදව් කළ හැක්කේ කෙසේද?", "ගැටලුවක් වාර්තා කරන්න", "යෝජනාවක් ඉදිරිපත් කරන්න", "නිතර අසන ප්‍රශ්න", "ආපසු", "මාතෘකාව", "විස්තරය", "ඊමේල් විවෘත කරන්න", "භාෂාව වෙනස් කරන්න"], ["ta", "தமிழ்", "ஆதரவு மையம்", "நாங்கள் எப்படி உதவலாம்?", "சிக்கலைப் புகாரளிக்கவும்", "மேம்பாட்டைப் பரிந்துரைக்கவும்", "அடிக்கடி கேட்கப்படும் கேள்விகள்", "பின்செல்", "தலைப்பு", "விளக்கம்", "மின்னஞ்சலைத் திற", "மொழியை மாற்று"], ["uz", "Oʻzbekcha", "Yordam markazi", "Qanday yordam bera olamiz?", "Muammo haqida xabar berish", "Taklif yuborish", "Koʻp beriladigan savollar", "Orqaga", "Mavzu", "Tavsif", "Emailni ochish", "Tilni oʻzgartirish"], ["km", "ភាសាខ្មែរ", "មជ្ឈមណ្ឌលជំនួយ", "តើយើងអាចជួយអ្វីបាន?", "រាយការណ៍បញ្ហា", "ស្នើការកែលម្អ", "សំណួរដែលសួរញឹកញាប់", "ត្រឡប់ក្រោយ", "ចំណងជើង", "ការពិពណ៌នា", "បើកអ៊ីមែល", "ប្តូរភាសា"], ["th", "ภาษาไทย", "ศูนย์ช่วยเหลือ", "เราช่วยอะไรคุณได้บ้าง?", "รายงานปัญหา", "เสนอการปรับปรุง", "คำถามที่พบบ่อย", "ย้อนกลับ", "หัวข้อ", "รายละเอียด", "เปิดอีเมล", "เปลี่ยนภาษา"], ["fil", "Filipino", "Sentro ng suporta", "Paano kami makakatulong?", "Mag-ulat ng problema", "Magmungkahi ng pagpapabuti", "Mga madalas itanong", "Bumalik", "Paksa", "Paglalarawan", "Buksan ang email", "Palitan ang wika"]];
 
 // Set a dedicated support email before enabling delivery.
-const SUPPORT_EMAIL = "";
+const SUPPORT_EMAIL = "helpme.babki@proton.me";
 
 const FAQ = {
 ru:[
@@ -480,7 +480,7 @@ function showForm(type) {
 
             window.location.href=
                 "mailto:"+SUPPORT_EMAIL+
-                "?subject="+encodeURIComponent("BABKI — "+title+": "+subject)+
+                "?subject="+encodeURIComponent((type===0?"[BABKI BUG REPORT] ":"[BABKI FEEDBACK] ")+subject)+
                 "&body="+encodeURIComponent(body);
         });
 }
